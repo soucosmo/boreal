@@ -1,4 +1,6 @@
 use anyhow::Result;
+use crate::md_editor::markdown_galley;
+
 use egui::{self, Align, Layout, TextEdit, Key, Modifiers};
 use std::path::PathBuf;
 use crate::{
@@ -146,29 +148,22 @@ impl eframe::App for BorealApp {
                 return;
             }
 
-            // Editor de texto (ocupa parte da altura visível)
-            let edit_height = ui.available_height() * 0.45; // ~45% editor, ~55% preview
-            egui::ScrollArea::vertical()
-                .max_height(edit_height)
-                .show(ui, |ui| {
-                    ui.add(
-                        TextEdit::multiline(&mut self.current_buffer)
-                            .code_editor()
-                            .lock_focus(true)
-                            .desired_rows(12)
-                    );
-                });
+            // IMPORTANTE: crie um Box<FnMut> que retorna Arc<Galley>
+            let mut layouter = Box::new(move |ui: &egui::Ui, text: &str, wrap_width: f32| {
+                markdown_galley(ui, text, wrap_width)
+            });
 
-            // Linha de separação
-            ui.add_space(4.0);
-            ui.separator();
-            ui.add_space(4.0);
-
-            // Preview ao vivo (re-render a cada frame)
             egui::ScrollArea::vertical().show(ui, |ui| {
-                render_markdown(ui, &mut self.md_cache, &self.current_buffer);
+                ui.add(
+                    egui::TextEdit::multiline(&mut self.current_buffer)
+                        .layouter(&mut layouter)             // <- ativa o renderer inline
+                        .desired_width(f32::INFINITY)
+                        .desired_rows(20)
+                        .lock_focus(true),
+                );
             });
         });
+
 
 
         egui::TopBottomPanel::bottom("bottom").show(ctx, |ui| {

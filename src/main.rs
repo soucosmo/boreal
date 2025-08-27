@@ -4,6 +4,7 @@ mod vault;
 mod theme;
 mod search;
 mod slugify;
+mod md_editor;
 
 fn main() -> eframe::Result<()> {
     let native_options = eframe::NativeOptions::default();
