@@ -148,6 +148,7 @@ impl eframe::App for BorealApp {
                 return;
             }
 
+
             // IMPORTANTE: crie um Box<FnMut> que retorna Arc<Galley>
             let mut layouter = Box::new(move |ui: &egui::Ui, text: &str, wrap_width: f32| {
                 markdown_galley(ui, text, wrap_width)
