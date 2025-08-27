@@ -1,0 +1,25 @@
+[package]
+name = "boreal"
+version = "0.1.0"
+edition = "2024"
+[dependencies]
+# UI
+eframe = { version = "0.27", features = ["wgpu"] }
+egui = "0.27"
+egui_commonmark = "0.16"
+rfd = "0.14"
+
+# Utilitários
+anyhow = "1"
+thiserror = "1"
+regex = "1"
+walkdir = "2"
+notify = "6"
+directories = "5"
+
+# Front matter
+serde = { version = "1", features = ["derive"] }
+serde_yaml = "0.9"
+
+# (Busca – ainda esqueleto)
+tantivy = "0.22"
